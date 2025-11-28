@@ -1,13 +1,12 @@
 console.log("Hello world");
 
 /**
- * Super enkel JavaScript-mall för en Att-göra-lista (To-Do App).
- * Detta skript förväntas laddas i slutet av <body>-taggen i HTML-filen.
  * * * * Antaganden:
- * - HTML-filen innehåller ett input-fält (för nya uppgifter) med id='newTodoInput'.
- * - HTML-filen innehåller en knapp (för att lägga till uppgifter) med id='addTodoButton'.
- * - HTML-filen innehåller en UL/OL (för att visa uppgifterna) med id='todoListContainer'.
- * - CSS-klasser som todo-item, btn, etc., är definierade i en extern stylesheet.
+ * - HTML-filen innehåller fyra input-fält (för nya uppgifter) med id='addName', id='addAddress', 
+ * id='addEmail', id='addPhone'
+ * - HTML-filen innehåller en knapp (för att lägga till uppgifter) med id='addContactButton'.
+ * - HTML-filen innehåller en 'table/tbody' (för att visa uppgifterna) med id='contactContainer'.
+ * - CSS-klasser som btn, etc., är definierade i en extern stylesheet.
  */
 
 // =================================================================
@@ -15,18 +14,28 @@ console.log("Hello world");
 //    Konstanter för lagring av uppgifter och nycklar.
 // =================================================================
 
-// Extra: Nyckel för att spara att-göra-listan i localStorage
-// const STORAGE_KEY = 'simple_todo_list'; 
+// Extra: Nyckel för att spara kontaktlistan i localStorage
+// const STORAGE_KEY = 'contact_list'; 
 
-// Array för att hålla alla att-göra-objekt i minnet
-
-
+// Array för att hålla alla kontakt-objekt i minnet
+let contacts = [];
 
 // =================================================================
 //    Element på sidan som behövs för att appen ska fungera
 //    Hämta referenser till de viktiga HTML-elementen.
 // =================================================================
+const contactContainerEl = document.querySelector("#contactContainer");
+const addNameEl = document.querySelector('#addName');
+const addAddressEl = document.querySelector('#addAddress');
+const addEmailEl = document.querySelector('#addEmail');
+const addPhoneEl = document.querySelector('#addPhone');
+const addContactButtonEl = document.querySelector('#addContactButton');
 
+if (!contactContainerEl || !addNameEl || !addAddressEl || !addEmailEl || !addPhoneEl || !addContactButtonEl) {
+    console.error('Nödvändiga HTML-element saknas. Kontrollera att de finns med i HTML-filen med rätt id-attribut.');
+} else {
+    console.log('Alla nödvändiga HTML-element hittades.');
+}
 
 // =================================================================
 //  Hjälpfunktioner och Eventhanterare

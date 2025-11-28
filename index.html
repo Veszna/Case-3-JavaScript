@@ -8,7 +8,7 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <script src="script.js">defer</script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -17,7 +17,7 @@
 
         <h1>Min kontaktlista</h1>
 
-        <div class="form">
+        <div class="add-contact-form">
 
             <p>
                 <label for="addName">För- och efternamn</label>
@@ -43,46 +43,45 @@
                 <input type="numbers" id="addPhone" placeholder="Uppge telefonnummer...">
             </p>
 
-            <button id="addAddButton" class="btn">Lägg till</button>
+            <button id="addContactButton" class="btn">Lägg till</button>
 
         </div>
 
     </div>
 
-    <table class="contactBook">
-
+    <table class="contact-book">
         <thead>
             <tr>
-                <th>Name</th>
+                <th>Namn</th>
                 <th>Adress</th>
                 <th>E-post</th>
                 <th>Telefon</th>
                 <th></th>
             </tr>
         </thead>
-        <tbody id="Contacts">
+        <tbody id="contactContainer">
             <tr>
-                <td>Maja</td>
-                <td>Blomgatan 3</td>
-                <td>maja@gmail</td>
-                <td>077777000</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
                 <td>
-                    <div class="todo-actions">
+                    <!-- <div class="todo-actions">
                         <button class="btn btn-edit">Redigera</button>
                         <button class="btn btn-delete">Ta bort</button>
-                    </div>
+                    </div> -->
                 </td>
             </tr>
             <tr>
-                <td>Kalle</td>
-                <td>Qvistvägen 8</td>
-                <td>kalle@gmail</td>
-                <td>678902345</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
                 <td>
-                    <div class="todo-actions">
+                    <!-- <div class="todo-actions">
                         <button class="btn btn-edit">Redigera</button>
                         <button class="btn btn-delete">Ta bort</button>
-                    </div>
+                    </div> -->
                 </td>
             </tr>
         </tbody>
