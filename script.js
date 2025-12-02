@@ -6,7 +6,7 @@ console.log("Hello world");
  * id='addEmail', id='addPhone'
  * - HTML-filen innehåller en knapp (för att lägga till uppgifter) med id='addContactButton'.
  * - HTML-filen innehåller en 'table/tbody' (för att visa uppgifterna) med id='contactContainer'.
- * - CSS-klasser som btn, etc., är definierade i en extern stylesheet.
+ * - CSS-klasser som contact-items, btn, etc., är definierade i en extern stylesheet.
  */
 
 // =================================================================
@@ -43,80 +43,104 @@ if (!contactContainerEl || !addNameEl || !addAddressEl || !addEmailEl || !addPho
 // =================================================================
 
 /**
- * Extra: Laddar uppgifter från localStorage.
+ * Extra: Laddar kontakter från localStorage.
  */
 function loadContacts() {
 
 }
 
 /**
- * Extra: Sparar den aktuella todo-arrayen till localStorage.
+ * Extra: Sparar den aktuella kontakt-arrayen till localStorage.
  */
 function saveContacts() {
 
 }
 
 /**
- * Renderar (ritar ut) listan med uppgifter på sidan.
+ * Renderar (ritar ut) tabellen med kontakter på sidan.
  */
 function renderContacts() {
-   // Töm listan först
+   // Töm tabellen först
    contactContainerEl.innerHTML = '';
 
+console.log(contacts);
 
     // Loopa igenom alla kontakter
    for (let i = 0; i < contacts.length; i++) {
         const contact = contacts[i];
 
 
-    // Skapa listelement
-   const td = document.createElement('td');
+    // Skapa tabellelement
+  const trElement = document.createElement('tr');
+   const tdName = document.createElement('td');
+   const tdAddress = document.createElement('td');
+   const tdEmail = document.createElement('td');
+   const tdPhone = document.createElement('td');
+   const tdActions = document.createElement('td');
+
 
    // fyll den med html
-   td.innerHTML = `${contact.text} <div class="contact-actions">
+   tdName.innerHTML = `${contact.namn}`;
+   tdAddress.innerHTML = `${contact.adress}`;
+   tdEmail.innerHTML = `${contact.epost}`;
+   tdPhone.innerHTML = `${contact.telefon}`;
+   tdActions.innerHTML = ` <div class="contact-actions">
             <button class="icon-btn icon-btn-edit"></button>
             <button class="icon-btn icon-btn-highlight"></button>
             <button class="icon-btn icon-btn-delete" data-index=${i}></button>
-        </div>`;
+            </div>`;
 
    // Nästa steg: styling och eventhantering
-   td.classList.add('content-item');
+   tdActions.classList.add('content-item');
 
-        td.querySelector('.icon-btn-delete').addEventListener('click', handleDeleteContact);
+        tdActions.querySelector('.icon-btn-delete').addEventListener('click', handleDeleteContact);
+                
+    // Lägg till i tabellen på sidan
+    trElement.appendChild(tdName);
+    trElement.appendChild(tdAddress);
+    trElement.appendChild(tdEmail);
+    trElement.appendChild(tdPhone);
+    trElement.appendChild(tdActions);
 
-        
-    // Lägg till i listan på sidan
-    contactContainerEl.appendChild(td);
+    contactContainerEl.appendChild(trElement);
   }    
 }        
 
 /**
- * Eventhanterare för att lägga till en ny uppgift.
+ * Eventhanterare för att lägga till en ny kontakt.
  * @param {Event} event - Det utlösande händelseobjektet (t.ex. klick).
  */
 function handleAddContact(event) {
     // Förhindra standardbeteendet (viktigt om det är en submit-knapp i ett formulär)
     // event.preventDefault(); 
 
- const text = addNameEl.value;
+ const name = addNameEl.value;
+ const address = addAddressEl.value;
+ const email = addEmailEl.value;
+ const phone = addPhoneEl.value;
 
-    // Kontrollera att texten inte är tom
-  if (text.trim() === '') {
-    alert('Raden kan inte vara tom!');
+    // Kontrollera att fönstret inte är tomt
+  if (name.trim() === '' || email.trim() === '') {
+    alert('Namn och E-post måste fyllas i!');
     return;
   }
 
-    // Skapa nytt todo-objekt och lägg till i arrayen
+    // Skapa nytt kontaktobjekt och lägg till i arrayen
    const newContact = {
-    text: text,
-    completed: false
-   };
+    namn: name,
+    adress: address,
+    epost: email,
+    telefon: phone,
+    };
 
    contacts.push(newContact);
 
     // Rensa input-fältet
   addNameEl.value = '';
-
+  addAddressEl.value = '';
+  addEmailEl.value = '';
+  addPhoneEl.value = '';
+  
     // rita om listan
   renderContacts();
 
@@ -126,30 +150,31 @@ function handleAddContact(event) {
     }
 
 /**
- * Eventhanterare för att markera en uppgift som klar eller inte klar.
+ * Eventhanterare för att markera en kontakt som favorit.
  * @param {Event} event - Det utlösande händelseobjektet (klick på texten).
  */
-function handleToggleContact(event) {
+function handleHighlightContact(event) {
    
 }   
 
 /**
- * Eventhanterare för att ta bort en uppgift.
+ * Eventhanterare för att ta bort en kontakt.
  * @param {Event} event - Det utlösande händelseobjektet (klick på Ta bort-knappen).
  */
 function handleDeleteContact(event) {
    // Hämta index från data-attributet
   const index = parseInt(event.target.getAttribute('data-index'));
    
+  console.log(event.target);
    // Ta bort från arrayen
   contacts.splice(index, 1);
 
-   // Rita om listan
+   // Rita om kontaktlistan
 renderContacts();
 }
 
 /**
- * Eventhanterare för att starta redigering av en uppgift.
+ * Eventhanterare för att starta redigering av en kontakt.
  * Den ersätter texten med ett input-fält och byter ut kontrollknapparna.
  * @param {Event} event - Det utlösande händelseobjektet.
  */
@@ -158,7 +183,7 @@ function handleEditStart(event) {
 }  
 
 /**
- * Eventhanterare för att spara den redigerade uppgiften.
+ * Eventhanterare för att spara den redigerade kontakten.
  * @param {Event} event - Det utlösande händelseobjektet.
  */
 function handleEditSave(event) {
@@ -176,5 +201,5 @@ addContactButtonEl.addEventListener('click', handleAddContact);
 
 // Lägg till lyssnare för Enter-tryck i input-fältet
 
-// Ladda befintliga uppgifter när appen startar
+// Ladda befintliga kontakter när appen startar
 loadContacts();

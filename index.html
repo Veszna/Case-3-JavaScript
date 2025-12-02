@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kontaktbok</title>
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
     <link rel="stylesheet" href="style.css">
 
     <script src="script.js" defer></script>
@@ -13,39 +15,60 @@
 
 <body>
 
-    <div class="app-container">
+    <div class="form-container">
 
         <h1>Min kontaktlista</h1>
 
         <div class="add-contact-form">
 
-            <p>
-                <label for="addName">För- och efternamn</label>
-                <br>
-                <input type="text" id="addName" placeholder="Uppge för- och efternamn..." aria-label="Ny uppgift">
-            </p>
+            <div id="input-boxes">
 
-            <p>
-                <label for="addAddress">Adress</label>
-                <br>
-                <input type="text" id="addAddress" placeholder="Uppge adress...">
-            </p>
+                <div id="boxes-name-adress">
 
-            <p>
-                <label for="addEmail">E-post</label>
-                <br>
-                <input type="email" id="addEmail" placeholder="Uppge e-postadress...">
-            </p>
+                    <p>
+                        <label for="addName">För- och efternamn</label>
+                        <br>
+                        <input type="text" id="addName" placeholder="Uppge för- och efternamn..."
+                            aria-label="Ny uppgift">
+                    </p>
 
-            <p>
-                <label for="addPhone">Telefon</label>
-                <br>
-                <input type="numbers" id="addPhone" placeholder="Uppge telefonnummer...">
-            </p>
+                    <p>
+                        <label for="addAddress">Adress</label>
+                        <br>
+                        <input type="text" id="addAddress" placeholder="Uppge adress...">
+                    </p>
 
-            <button id="addContactButton" class="btn">Lägg till</button>
+                </div>
+
+                <div id="boxes-email-phone">
+
+                    <p>
+                        <label for="addEmail">E-post</label>
+                        <br>
+                        <input type="email" id="addEmail" placeholder="Uppge e-postadress...">
+                    </p>
+
+                    <p>
+                        <label for="addPhone">Telefon</label>
+                        <br>
+                        <input type="numbers" id="addPhone" placeholder="Uppge telefonnummer...">
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="add-contact-button">
+
+                <button id="addContactButton" class="btn">Lägg till</button>
+
+            </div>
 
         </div>
+
+
+
+    </div>
 
     </div>
 
@@ -65,25 +88,9 @@
                 <td></td>
                 <td></td>
                 <td></td>
-                <td>
-                    <!-- <div class="todo-actions">
-                        <button class="btn btn-edit">Redigera</button>
-                        <button class="btn btn-delete">Ta bort</button>
-                    </div> -->
-                </td>
+                <td></td>
             </tr>
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>
-                    <!-- <div class="todo-actions">
-                        <button class="btn btn-edit">Redigera</button>
-                        <button class="btn btn-delete">Ta bort</button>
-                    </div> -->
-                </td>
-            </tr>
+
         </tbody>
     </table>
 
