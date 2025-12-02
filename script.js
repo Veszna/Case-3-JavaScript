@@ -63,8 +63,6 @@ function renderContacts() {
    // Töm tabellen först
    contactContainerEl.innerHTML = '';
 
-console.log(contacts);
-
     // Loopa igenom alla kontakter
    for (let i = 0; i < contacts.length; i++) {
         const contact = contacts[i];
@@ -84,7 +82,7 @@ console.log(contacts);
    tdAddress.innerHTML = `${contact.adress}`;
    tdEmail.innerHTML = `${contact.epost}`;
    tdPhone.innerHTML = `${contact.telefon}`;
-   tdActions.innerHTML = ` <div class="contact-actions">
+   tdActions.innerHTML = `<div class="contact-actions">
             <button class="icon-btn icon-btn-edit"></button>
             <button class="icon-btn icon-btn-highlight"></button>
             <button class="icon-btn icon-btn-delete" data-index=${i}></button>
@@ -94,6 +92,7 @@ console.log(contacts);
    tdActions.classList.add('content-item');
 
         tdActions.querySelector('.icon-btn-delete').addEventListener('click', handleDeleteContact);
+        tdActions.querySelector('.icon-btn-highlight').addEventListener('click', handleHighlightContact);
                 
     // Lägg till i tabellen på sidan
     trElement.appendChild(tdName);
@@ -145,7 +144,7 @@ function handleAddContact(event) {
   renderContacts();
 
     // Extra: Spara uppdaterad lista
-    // saveTodos();
+    // saveContacs();
 
     }
 
@@ -154,7 +153,16 @@ function handleAddContact(event) {
  * @param {Event} event - Det utlösande händelseobjektet (klick på texten).
  */
 function handleHighlightContact(event) {
-   
+  
+    // Hitta den närmaste tabellraden som är en förälder till knappen
+    const tableRow = event.target.closest('tr');
+
+    console.log(event.target.outerHTML);
+
+    // Lägg till en klass för att markera raden (se CSS)
+    if (tableRow) {
+      tableRow.classList.toggle('highlight');
+    }
 }   
 
 /**
@@ -165,7 +173,6 @@ function handleDeleteContact(event) {
    // Hämta index från data-attributet
   const index = parseInt(event.target.getAttribute('data-index'));
    
-  console.log(event.target);
    // Ta bort från arrayen
   contacts.splice(index, 1);
 
