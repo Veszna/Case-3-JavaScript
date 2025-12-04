@@ -1,12 +1,10 @@
-console.log("Hello world");
-
 /**
  * * * * Antaganden:
  * - HTML-filen innehåller fyra input-fält (för nya uppgifter) med id='addName', id='addAddress', 
  * id='addEmail', id='addPhone'
  * - HTML-filen innehåller en knapp (för att lägga till uppgifter) med id='addContactButton'.
  * - HTML-filen innehåller en 'table/tbody' (för att visa uppgifterna) med id='contactContainer'.
- * - CSS-klasser som contact-items, btn, etc., är definierade i en extern stylesheet.
+ * - CSS-klasser som form-items, btn, etc., är definierade i en extern stylesheet.
  */
 
 // =================================================================
