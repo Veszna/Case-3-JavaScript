@@ -156,8 +156,16 @@ table tbody tr:nth-child(even) {
     background-color: #dfe7e3;
 }
 
+table tbody tr.highlight:nth-child(even) {
+    background-color: pink !important;
+}
+
 table tbody tr:nth-child(odd) {
     background-color: #f4f8f6;
+}
+
+table tbody tr.highlight:nth-child(odd) {
+    background-color: rgb(247, 217, 222) !important;
 }
 
 table td:hover {
@@ -199,10 +207,6 @@ table td:hover {
 .icon-btn-delete {
     background-color: #C95A5B;
     background-image: url("images/icon-delete.png");
-}
-
-.highlight {
-    background-color: pink !important;
 }
 
 
