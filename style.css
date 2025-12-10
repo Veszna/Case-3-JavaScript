@@ -157,7 +157,7 @@ table tbody tr:nth-child(even) {
 }
 
 table tbody tr.highlight:nth-child(even) {
-    background-color: pink !important;
+    background-color: rgb(252, 206, 214) !important;
 }
 
 table tbody tr:nth-child(odd) {
@@ -165,7 +165,7 @@ table tbody tr:nth-child(odd) {
 }
 
 table tbody tr.highlight:nth-child(odd) {
-    background-color: rgb(247, 217, 222) !important;
+    background-color: rgb(248, 224, 228) !important;
 }
 
 table td:hover {
@@ -195,7 +195,7 @@ table td:hover {
 
 
 .icon-btn-edit {
-    background-color: #7A98C9;
+    background-color: #8da4c9;
     background-image: url("images/icon-edit.png");
 }
 
@@ -205,7 +205,7 @@ table td:hover {
 }
 
 .icon-btn-delete {
-    background-color: #C95A5B;
+    background-color: #ca6f71;
     background-image: url("images/icon-delete.png");
 }
 
