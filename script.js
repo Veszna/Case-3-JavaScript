@@ -102,6 +102,7 @@ function renderContacts() {
 
     tdActions.querySelector('.icon-btn-delete').addEventListener('click', handleDeleteContact);
     tdActions.querySelector('.icon-btn-highlight').addEventListener('click', handleHighlightContact);
+    tdActions.querySelector('.icon-btn-edit').addEventListener('click', handleEditStart);
 
     // Lägg till i tabellen på sidan
     trElement.appendChild(tdName);
@@ -197,6 +198,8 @@ function handleDeleteContact(event) {
  */
 function handleEditStart(event) {
 
+  // Hitta den närmaste tabellraden som är en förälder till knappen
+  const tableRow = event.target.closest('tr');
 }
 
 /**

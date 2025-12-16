@@ -134,8 +134,7 @@ table {
     border: 1px solid black;
     background-color: white;
     /* Bredd större än containern → skapar horisontell scroll */
-    min-width: 600px;
- 
+    min-width: 600px; 
     margin: 0 auto;
 }
 
