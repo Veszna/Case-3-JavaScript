@@ -167,6 +167,10 @@ table tbody tr.highlight:nth-child(odd) {
     background-color: rgb(248, 224, 228) !important;
 }
 
+.edit td:nth-child(-n + 4) {
+    border: 2px solid #D9AF74;
+}
+
 table td:hover {
     background-color: #fff;
 }
@@ -196,6 +200,11 @@ table td:hover {
 .icon-btn-edit {
     background-color: #8da4c9;
     background-image: url("images/icon-edit.png");
+}
+
+.edit .icon-btn-edit {
+    background-color: #D9AF74;
+    background-image: url("images/icon-save.png");
 }
 
 .icon-btn-highlight {

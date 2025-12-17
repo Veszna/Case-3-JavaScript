@@ -85,6 +85,7 @@ function renderContacts() {
     const tdPhone = document.createElement('td');
     const tdActions = document.createElement('td');
 
+    trElement.setAttribute('data-index', i);
 
     // fyll den med html
     tdName.innerHTML = `${contact.namn}`;
@@ -102,7 +103,7 @@ function renderContacts() {
 
     tdActions.querySelector('.icon-btn-delete').addEventListener('click', handleDeleteContact);
     tdActions.querySelector('.icon-btn-highlight').addEventListener('click', handleHighlightContact);
-    tdActions.querySelector('.icon-btn-edit').addEventListener('click', handleEditStart);
+    tdActions.querySelector('.icon-btn-edit').addEventListener('click', toggleEdit);
 
     // Lägg till i tabellen på sidan
     trElement.appendChild(tdName);
@@ -148,9 +149,14 @@ function handleAddContact(event) {
   addNameEl.value = '';
   addAddressEl.value = '';
   addEmailEl.value = '';
-  addPhoneEl.value = '';
+  addPhoneEl.value = ''; 
 
-  // Extra: Spara uppdaterad lista
+  saveContact();
+}
+
+// 
+function saveContact() {
+// Extra: Spara uppdaterad lista
   saveContacts();
 
   contacts = loadContacts();
@@ -196,18 +202,65 @@ function handleDeleteContact(event) {
  * Den ersätter texten med ett input-fält och byter ut kontrollknapparna.
  * @param {Event} event - Det utlösande händelseobjektet.
  */
-function handleEditStart(event) {
+function handleEditStart(row) {
 
   // Hitta den närmaste tabellraden som är en förälder till knappen
-  const tableRow = event.target.closest('tr');
+  const tableRow = row;
+  console.log(tableRow.cells);
+
+  const name = tableRow.cells[0];
+  const address = tableRow.cells[1];
+  const email = tableRow.cells[2];
+  const phone = tableRow.cells[3];
+
+  name.setAttribute("contenteditable", true);
+  address.setAttribute("contenteditable", true);
+  email.setAttribute("contenteditable", true);
+  phone.setAttribute("contenteditable", true);
+
+  tableRow.classList.add('edit');
 }
 
 /**
  * Eventhanterare för att spara den redigerade kontakten.
  * @param {Event} event - Det utlösande händelseobjektet.
  */
-function handleEditSave(event) {
+function handleEditSave(row) {
+  const tableRow = row;
+  // Hämta index från data-attributet
+  const index = parseInt(tableRow.getAttribute('data-index'));
 
+  const name = tableRow.cells[0];
+  const address = tableRow.cells[1];
+  const email = tableRow.cells[2];
+  const phone = tableRow.cells[3];
+
+  name.setAttribute("contenteditable", false);
+  address.setAttribute("contenteditable", false);
+  email.setAttribute("contenteditable", false);
+  phone.setAttribute("contenteditable", false);
+
+  tableRow.classList.remove('edit');
+
+  // Här ska vi spara
+  const editedContact = {
+    namn: name.textContent.trim(),
+    adress: address.textContent.trim(),
+    epost: email.textContent.trim(),
+    telefon: phone.textContent.trim(),
+  };
+
+  contacts[index] = editedContact;
+  saveContact();
+}
+
+function toggleEdit(event) {
+  const tableRow = event.target.closest('tr');
+  if (tableRow.classList.contains("edit")) {
+    handleEditSave(tableRow)
+  } else {
+    handleEditStart(tableRow)
+  }
 }
 
 
