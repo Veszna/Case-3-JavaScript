@@ -168,7 +168,7 @@ table tbody tr.highlight:nth-child(odd) {
 }
 
 .edit td:nth-child(-n + 4) {
-    border: 2px solid #d6c0a2;
+    border: 2px solid hsl(30, 3%, 73%);
 }
 
 table td:hover {
@@ -203,7 +203,7 @@ table td:hover {
 }
 
 .edit .icon-btn-edit {
-    background-color: #d6c0a2;
+    background-color: hsl(30, 3%, 73%);
     background-image: url("images/icon-save.png");
 }
 
