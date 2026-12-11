@@ -22,3 +22,12 @@ Link to (my first hi-fi) sketch in Figma: https://www.figma.com/design/wFuUJPlxr
 I've also learned to use components in Figma.
 
 ![Figma components](figma-images/figma-bild_2.png "Components in Figma")
+
+## Features
+
+- Add new contacts with name, address, email and phone number.
+- Edit existing contact information.
+- Mark contacts as favourites.
+- Delete contacts.
+- Save contacts in localStorage so they remain available when revisiting the page.
+- Basic validation requiring name and email.
